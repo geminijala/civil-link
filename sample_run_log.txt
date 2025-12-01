@@ -1,0 +1,526 @@
+(gjgeenv) ➜  src python3 main.py
+Input JSON -> {"customer_id":"123","message":"What the hell is wrong with you? Fix it now!"}
+[logging_plugin] 🚀 USER MESSAGE RECEIVED
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin]    Session ID: civil_link_session
+[logging_plugin]    User ID: civil_link_user
+[logging_plugin]    App Name: civil_link
+[logging_plugin]    Root Agent: CivilLinkPipeline
+[logging_plugin]    User Content: text: 'Process this JSON:
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!"
+}'
+[logging_plugin] 🏃 INVOCATION STARTING
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin]    Starting Agent: CivilLinkPipeline
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: CivilLinkPipeline
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: PolitenessAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: PolitenessAgent
+[logging_plugin]    System Instruction: '
+    You are a politeness analysis agent.
+    Analyze only "message" field in the input json.
+    Preserve all input fields in the output json.
+    Return output json with two new fields added
+       ...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: PolitenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true
+}
+```'
+[logging_plugin]    Token Usage - Input: 160, Output: 57
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: c285adf6-0c93-491b-a0a7-81129eba614d
+[logging_plugin]    Author: PolitenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true
+}
+```'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: PolitenessAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: RewriteAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: RewriteAgent
+[logging_plugin]    System Instruction: '
+    You are a text rewrite agent.
+    Detect your role based on input json.
+    If customer_id present in input json you rewrite with a polite customer seeking service voice.
+    If provider_id prese...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: RewriteAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "...'
+[logging_plugin]    Token Usage - Input: 335, Output: 99
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 6f20c7d1-ab11-4fd3-89bb-c6a533361d2b
+[logging_plugin]    Author: RewriteAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "...'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "Hello, I'm experiencing an issue that requires your attention. Could you please assist me with getting this resolved?"
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: RewriteAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: ClosenessAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: ClosenessAgent
+[logging_plugin]    System Instruction: '
+    You are a text meaning closeness evaluation agent.
+    Check the input json.
+    Preserve all input fields in the output json.
+    If customer_id is present in input json it is a customer speakin...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: ClosenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "...'
+[logging_plugin]    Token Usage - Input: 457, Output: 111
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 382b2998-3515-49ef-88fe-8f507cb77013
+[logging_plugin]    Author: ClosenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "...'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "customer_id": "123",
+  "message": "What the hell is wrong with you? Fix it now!",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "Hello, I'm experiencing an issue that requires your attention. Could you please assist me with getting this resolved?",
+  "closeness_match": "high"
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: ClosenessAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: LoggerAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    System Instruction: '
+    You are a save to sqllite using custom tool agent.
+    Preserve all input fields in the output json.
+    If "was_rewritten" is true then immediately call log_full_json tool with entire input json...'
+[logging_plugin]    Available Tools: ['log_full_json']
+Warning: there are non-text parts in the response: ['function_call'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Content: function_call: log_full_json
+[logging_plugin]    Token Usage - Input: 693, Output: 105
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 9b986843-640c-43c6-b1b5-f6585b88ca7d
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: function_call: log_full_json
+[logging_plugin]    Final Response: False
+[logging_plugin]    Function Calls: ['log_full_json']
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  function_call=FunctionCall(
+    args={
+      'final_json': '{"customer_id":"123","message":"What the hell is wrong with you? Fix it now!","politeness_level":"rude","rewrite_required":true,"was_rewritten":true,"current_message":"Hello, I\'m experiencing an issue that requires your attention. Could you please assist me with getting this resolved?","closeness_match":"high"}',
+      'was_rewritten': True
+    },
+    id='adk-99d775d5-2747-4604-a58b-2fc0eafb6672',
+    name='log_full_json...
+----------------------------------------
+[logging_plugin] 🔧 TOOL STARTING
+[logging_plugin]    Tool Name: log_full_json
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Function Call ID: adk-99d775d5-2747-4604-a58b-2fc0eafb6672
+[logging_plugin]    Arguments: {'was_rewritten': True, 'final_json': '{"customer_id":"123","message":"What the hell is wrong with you? Fix it now!","politeness_level":"rude","rewrite_required":true,"was_rewritten":true,"current_message":"Hello, I\'m experiencing an issue that requires your attention. Could you please assist me wi...}
+[logging_plugin] 🔧 TOOL COMPLETED
+[logging_plugin]    Tool Name: log_full_json
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Function Call ID: adk-99d775d5-2747-4604-a58b-2fc0eafb6672
+[logging_plugin]    Result: Full JSON logged.
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 8d15d107-ba57-44e4-a8e4-9b36ac77cefe
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: function_response: log_full_json
+[logging_plugin]    Final Response: False
+[logging_plugin]    Function Responses: ['log_full_json']
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  function_response=FunctionResponse(
+    id='adk-99d775d5-2747-4604-a58b-2fc0eafb6672',
+    name='log_full_json',
+    response={
+      'result': 'Full JSON logged.'
+    }
+  )
+)] role='user'
+----------------------------------------
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    System Instruction: '
+    You are a save to sqllite using custom tool agent.
+    Preserve all input fields in the output json.
+    If "was_rewritten" is true then immediately call log_full_json tool with entire input json...'
+[logging_plugin]    Available Tools: ['log_full_json']
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Content: None
+[logging_plugin]    Token Usage - Input: 818, Output: None
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: b0b2f024-ec1f-40c1-aa51-b0bdf0525496
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: None
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=None role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: LoggerAgent
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: CivilLinkPipeline
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin] ✅ INVOCATION COMPLETED
+[logging_plugin]    Invocation ID: e-0d53452d-caeb-4655-b503-8edbcd960cb1
+[logging_plugin]    Final Agent: CivilLinkPipeline
+Input JSON -> {"provider_id": "456", "message": "If you actually bothered to pay attention to the guidelines, this wouldn’t be a problem."}
+[logging_plugin] 🚀 USER MESSAGE RECEIVED
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin]    Session ID: civil_link_session
+[logging_plugin]    User ID: civil_link_user
+[logging_plugin]    App Name: civil_link
+[logging_plugin]    Root Agent: CivilLinkPipeline
+[logging_plugin]    User Content: text: 'Process this JSON:
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem."
+}'
+[logging_plugin] 🏃 INVOCATION STARTING
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin]    Starting Agent: CivilLinkPipeline
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: CivilLinkPipeline
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: PolitenessAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: PolitenessAgent
+[logging_plugin]    System Instruction: '
+    You are a politeness analysis agent.
+    Analyze only "message" field in the input json.
+    Preserve all input fields in the output json.
+    Return output json with two new fields added
+       ...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: PolitenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Token Usage - Input: 172, Output: 69
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 0d9ad422-f418-4d29-bd18-75b7eeddd4a3
+[logging_plugin]    Author: PolitenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: PolitenessAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: RewriteAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: RewriteAgent
+[logging_plugin]    System Instruction: '
+    You are a text rewrite agent.
+    Detect your role based on input json.
+    If customer_id present in input json you rewrite with a polite customer seeking service voice.
+    If provider_id prese...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: RewriteAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Token Usage - Input: 359, Output: 120
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 312b9400-549a-42f8-9f08-3b36544489af
+[logging_plugin]    Author: RewriteAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "To ensure we're aligned with the guidelines, I can point you to the specific section that addresses this. Let's work together to find a solution."
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: RewriteAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: ClosenessAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: ClosenessAgent
+[logging_plugin]    System Instruction: '
+    You are a text meaning closeness evaluation agent.
+    Check the input json.
+    Preserve all input fields in the output json.
+    If customer_id is present in input json it is a customer speakin...'
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: ClosenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Token Usage - Input: 502, Output: 132
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: a89b9538-75ee-4a47-9663-612d889eac38
+[logging_plugin]    Author: ClosenessAgent
+[logging_plugin]    Content: text: '```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true...'
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  text="""```json
+{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "To ensure we're aligned with the guidelines, I can point you to the specific section that addresses this. Let's work together to find a solution.",
+  "closeness_match": "high"
+}
+```"""
+)] role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: ClosenessAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🤖 AGENT STARTING
+[logging_plugin]    Agent Name: LoggerAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    System Instruction: '
+    You are a save to sqllite using custom tool agent.
+    Preserve all input fields in the output json.
+    If "was_rewritten" is true then immediately call log_full_json tool with entire input json...'
+[logging_plugin]    Available Tools: ['log_full_json']
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Content: function_call: log_full_json
+[logging_plugin]    Token Usage - Input: 759, Output: 157
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: c1e0b672-9ca9-4339-b466-8ddfc6ce23fe
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: function_call: log_full_json
+[logging_plugin]    Final Response: False
+[logging_plugin]    Function Calls: ['log_full_json']
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  function_call=FunctionCall(
+    args={
+      'final_json': """{
+  "provider_id": "456",
+  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\u2019t be a problem.",
+  "politeness_level": "rude",
+  "rewrite_required": true,
+  "was_rewritten": true,
+  "current_message": "To ensure we're aligned with the guidelines, I can point you to the specific section that addresses this. Let's work together to find a solution.",
+  "closeness_match": "high"
+}""",
+...
+----------------------------------------
+[logging_plugin] 🔧 TOOL STARTING
+[logging_plugin]    Tool Name: log_full_json
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Function Call ID: adk-74f88227-1043-4dec-a8f4-9c2b67f08100
+[logging_plugin]    Arguments: {'was_rewritten': True, 'final_json': '{\n  "provider_id": "456",\n  "message": "If you actually bothered to pay attention to the guidelines, this wouldn\\u2019t be a problem.",\n  "politeness_level": "rude",\n  "rewrite_required": true,\n  "was_rewritten": true,\n  "current_message": "To ensure we\...}
+[logging_plugin] 🔧 TOOL COMPLETED
+[logging_plugin]    Tool Name: log_full_json
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Function Call ID: adk-74f88227-1043-4dec-a8f4-9c2b67f08100
+[logging_plugin]    Result: Full JSON logged.
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: 25b23694-de2e-4c94-aa6b-1a9a36a7a475
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: function_response: log_full_json
+[logging_plugin]    Final Response: False
+[logging_plugin]    Function Responses: ['log_full_json']
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=[Part(
+  function_response=FunctionResponse(
+    id='adk-74f88227-1043-4dec-a8f4-9c2b67f08100',
+    name='log_full_json',
+    response={
+      'result': 'Full JSON logged.'
+    }
+  )
+)] role='user'
+----------------------------------------
+[logging_plugin] 🧠 LLM REQUEST
+[logging_plugin]    Model: gemini-2.5-pro
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    System Instruction: '
+    You are a save to sqllite using custom tool agent.
+    Preserve all input fields in the output json.
+    If "was_rewritten" is true then immediately call log_full_json tool with entire input json...'
+[logging_plugin]    Available Tools: ['log_full_json']
+[logging_plugin] 🧠 LLM RESPONSE
+[logging_plugin]    Agent: LoggerAgent
+[logging_plugin]    Content: None
+[logging_plugin]    Token Usage - Input: 936, Output: None
+[logging_plugin] 📢 EVENT YIELDED
+[logging_plugin]    Event ID: ef27236e-1dc6-4cc5-abaa-c45cf425226f
+[logging_plugin]    Author: LoggerAgent
+[logging_plugin]    Content: None
+[logging_plugin]    Final Response: True
+----------------------------------------
+EVENT: Event
+   CONTENT: parts=None role='model'
+----------------------------------------
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: LoggerAgent
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] 🤖 AGENT COMPLETED
+[logging_plugin]    Agent Name: CivilLinkPipeline
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin] ✅ INVOCATION COMPLETED
+[logging_plugin]    Invocation ID: e-df4521a6-3a1d-4005-8d8a-4028889e865d
+[logging_plugin]    Final Agent: CivilLinkPipeline
+Input JSON -> quit
+Goodbye!
+(gjgeenv) ➜  src 
